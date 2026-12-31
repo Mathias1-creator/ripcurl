@@ -5,6 +5,7 @@ import ScrollReveal from '../components/shared/ScrollReveal';
 import CreeksideGallery from '../components/portfolio/CreeksideGallery';
 import StraitsSideGallery from '../components/portfolio/StraitsSideGallery';
 import AvoDesignGallery from '../components/portfolio/AvoDesignGallery';
+import PnwGallery from '../components/portfolio/PnwGallery';
 
 const OTHER_PROJECTS = [
   {
@@ -120,6 +121,59 @@ export default function Portfolio() {
           {/* Image Gallery */}
           <ScrollReveal delay={0.15}>
             <CreeksideGallery />
+          </ScrollReveal>
+
+        </div>
+      </section>
+
+      {/* Divider */}
+      <div className="bg-charcoal h-px w-full opacity-10" />
+
+      {/* ── PNW RESIDENTIAL FEATURE PROJECT ─────────────────── */}
+      <section className="bg-cream py-20 lg:py-32">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+
+          {/* Project Label */}
+          <ScrollReveal>
+            <div className="mb-12">
+              <p className="text-gold text-xs font-body uppercase tracking-[4px] mb-3">Featured Project</p>
+              <h2 className="font-heading text-4xl lg:text-6xl text-charcoal mb-2">
+                PNW Residential Design
+              </h2>
+              <p className="font-heading text-xl text-charcoal/50 italic">
+                Port Townsend, WA — December 2026
+              </p>
+              <p className="font-body text-sm text-charcoal/40 mt-1">Designer: Karl Rider</p>
+              <div className="w-20 h-px bg-gold mt-6" />
+            </div>
+          </ScrollReveal>
+
+          {/* Project description */}
+          <ScrollReveal delay={0.1}>
+            <div className="max-w-3xl mb-12">
+              <p className="font-body text-charcoal/70 leading-relaxed text-lg">
+                A front and back yard landscape design for a home in Port Townsend, WA. The design includes gravel driveway and parking areas, flagstone paths, layered planting beds, and a fence and slope concept for the back yard.
+              </p>
+              <ul className="mt-8 space-y-3">
+                {[
+                  'Full planting plan with plant legend',
+                  'Detailed front and back yard planting plans',
+                  'Plant image board',
+                  '3D perspective renders',
+                  'Fence and rear slope details',
+                ].map((b) => (
+                  <li key={b} className="flex items-start gap-3 font-body text-sm text-charcoal/60">
+                    <span className="text-gold mt-0.5">—</span>
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </ScrollReveal>
+
+          {/* Image Gallery */}
+          <ScrollReveal delay={0.15}>
+            <PnwGallery />
           </ScrollReveal>
 
         </div>
