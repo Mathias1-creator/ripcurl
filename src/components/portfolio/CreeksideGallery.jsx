@@ -4,43 +4,43 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const IMAGES = [
   {
-    src: '/images/447eb5bca_Screenshot2026-06-01at105236AM.jpg',
+    src: '/images/592a3e5e0_creekside_planting_concept_overview.jpg',
     label: 'Planting Concept Overview',
   },
   {
-    src: '/images/df3d9ff29_Screenshot2026-06-01at105246AM.jpg',
+    src: '/images/91e591430_creekside_site_hardscape_reference_plan.jpg',
     label: 'Site Hardscape Reference Plan',
   },
   {
-    src: '/images/e97d34280_Screenshot2026-06-01at105318AM.jpg',
+    src: '/images/d68f9a6a4_creekside_site_softscape_reference_plan.jpg',
     label: 'Site Softscape Reference Plan',
   },
   {
-    src: '/images/ac348a478_Screenshot2026-06-01at105328AM.jpg',
+    src: '/images/79d674f07_creekside_3d_perspective_renders.jpg',
     label: '3D Perspective Renders',
   },
   {
-    src: '/images/c05f4c43c_Screenshot2026-06-01at105339AM.jpg',
+    src: '/images/34ab3ba17_creekside_conceptual_irrigation_zone_layout.jpg',
     label: 'Conceptual Irrigation Zone Layout',
   },
   {
-    src: '/images/ab0ea7e27_Screenshot2026-06-01at105352AM.jpg',
+    src: '/images/240e8dd48_creekside_irrigation_as_built_plan.jpg',
     label: 'Irrigation As-Built Plan',
   },
   {
-    src: '/images/09504b3b0_Screenshot2026-06-01at105401AM.jpg',
+    src: '/images/6ac3ece8f_creekside_tree_overview_plan.jpg',
     label: 'Tree Overview Plan',
   },
   {
-    src: '/images/c583a0112_Screenshot2026-06-01at105409AM.jpg',
+    src: '/images/a9cf0fb6f_creekside_tree_planting_perspectives.jpg',
     label: 'Tree Planting Perspectives',
   },
   {
-    src: '/images/83b959928_Screenshot2026-06-01at105418AM.jpg',
+    src: '/images/fbde0eb3c_creekside_under_oak_planting_detail.jpg',
     label: 'Under-Oak Planting Detail',
   },
   {
-    src: '/images/fa51a4169_Screenshot2026-06-01at105426AM.jpg',
+    src: '/images/38e3ed097_creekside_pool_planting_detail.jpg',
     label: 'Pool Planting Detail',
   },
 ];
@@ -53,14 +53,19 @@ export default function CreeksideGallery() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
         {IMAGES.map((img, i) => (
           <div key={i} className="flex flex-col">
+            {/* This set mixes portrait and landscape sheets, so on the
+                two-column grid each tile gets a square frame and the drawing
+                is contained inside it — rows stay even and nothing is
+                cropped. A single column needs no frame, and the drawings are
+                more legible at their own proportions. */}
             <div
-              className="overflow-hidden rounded-sm shadow-xl cursor-pointer"
+              className="overflow-hidden rounded-sm shadow-xl cursor-pointer bg-white md:aspect-square"
               onClick={() => setLightbox(img)}
             >
               <img
                 src={img.src}
                 alt={img.label}
-                className="w-full object-cover transition-all duration-500 hover:scale-[1.02] hover:brightness-75"
+                className="w-full md:h-full object-contain transition-all duration-500 hover:scale-[1.02] hover:brightness-75"
               />
             </div>
             <p className="text-xs font-body uppercase tracking-[2px] text-charcoal/50 mt-2 text-center">
